@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古文今韵 — 初中文言文与古诗赏析</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F0E8;
+      --paper: #FDF8EF;
+      --text: #2C1A0E;
+      --text-muted: #7A6055;
+      --accent: #8B4513;
+      --accent-light: #C4835A;
+      --border: #D4B896;
+      --gold: #C9A227;
+      --red: #9B2335;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "STSong", serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===== 首页 ===== */
+    #home-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #2C1A0E 0%, #4A2E18 100%);
+      color: #F5E6CC;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .home-title {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      color: #F5E6CC;
+      position: relative;
+    }
+
+    .home-title span {
+      color: var(--gold);
+    }
+
+    .home-subtitle {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      color: #C4A882;
+      letter-spacing: 0.15em;
+    }
+
+    .home-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+    }
+
+    .home-divider::before,
+    .home-divider::after {
+      content: '';
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .home-divider::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .books-section {
+      flex: 1;
+      padding: 50px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .books-section-title {
+      text-align: center;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      letter-spacing: 0.1em;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .book-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .book-card.unavailable {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .book-card.unavailable:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .book-cover {
+      aspect-ratio: 0.67;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 20px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 6px 6px 20px rgba(0,0,0,0.3), inset -3px 0 8px rgba(0,0,0,0.1);
+    }
+
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 22px;
+      background: rgba(0,0,0,0.15);
+      box-shadow: inset -4px 0 8px rgba(0,0,0,0.1);
+    }
+
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .book-decoration {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0.15;
+    }
+
+    .book-decoration span {
+      display: block;
+      width: 2px;
+      height: 20px;
+      background: white;
+    }
+
+    .book-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .book-publisher {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .book-middle {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .book-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .book-grade {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    .book-semester {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .book-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .book-subject {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.15em;
+    }
+
+    .book-count {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    .book-available-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(201, 162, 39, 0.9);
+      color: #2C1A0E;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+
+    .book-unavailable-badge {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      z-index: 3;
+    }
+
+    /* ===== 课本详情页 ===== */
+    #book-page {
+      display: none;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .book-page-header {
+      height: 54px;
+      background: #2C1A0E;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 16px;
+      flex-shrink: 0;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .back-btn {
+      background: none;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      color: var(--gold);
+      padding: 5px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .back-btn:hover {
+      background: rgba(201, 162, 39, 0.1);
+    }
+
+    .book-page-title {
+      color: #F5E6CC;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .book-page-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* 侧边目录 */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: #1E1208;
+      color: #C4A882;
+      overflow-y: auto;
+      border-right: 1px solid rgba(201, 162, 39, 0.2);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.3); border-radius: 2px; }
+
+    .sidebar-title {
+      padding: 18px 16px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: rgba(201, 162, 39, 0.6);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.15);
+    }
+
+    .toc-unit {
+      padding: 12px 16px 6px;
+      font-size: 0.7rem;
+      color: rgba(201, 162, 39, 0.5);
+      letter-spacing: 0.1em;
+    }
+
+    .toc-item {
+      padding: 9px 16px 9px 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .toc-item:hover {
+      background: rgba(201, 162, 39, 0.08);
+    }
+
+    .toc-item.active {
+      background: rgba(201, 162, 39, 0.12);
+      border-left-color: var(--gold);
+      color: #F5E6CC;
+    }
+
+    .toc-lesson {
+      font-size: 0.68rem;
+      color: rgba(196, 168, 130, 0.5);
+      margin-bottom: 2px;
+    }
+
+    .toc-name {
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .toc-type-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .toc-type-poetry { background: rgba(155, 35, 53, 0.3); color: #E8A0A8; }
+    .toc-type-wenyan { background: rgba(74, 46, 24, 0.5); color: #C4A882; }
+    .toc-type-extra { background: rgba(26, 93, 64, 0.3); color: #7CC7A0; }
+
+    /* 主内容区 */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--paper);
+      padding: 40px 50px;
+    }
+
+    .main-content::-webkit-scrollbar { width: 6px; }
+    .main-content::-webkit-scrollbar-track { background: transparent; }
+    .main-content::-webkit-scrollbar-thumb { background: rgba(139, 69, 19, 0.3); border-radius: 3px; }
+
+    .article-header {
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+    }
+
+    .article-lesson {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .article-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .article-meta span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 内容控制按钮 */
+    .content-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      padding: 6px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.05em;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* 双列布局 */
+    .dual-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .dual-column.original-hidden .col-original,
+    .dual-column.translation-hidden .col-translation {
+      display: none;
+    }
+
+    .dual-column.original-hidden,
+    .dual-column.translation-hidden {
+      grid-template-columns: 1fr;
+    }
+
+    .col-header {
+      padding: 12px 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .col-original .col-header {
+      background: #F0E8D8;
+      border-bottom: 1px solid #D4B896;
+      color: var(--accent);
+      border-right: 1px solid var(--border);
+    }
+
+    .col-translation .col-header {
+      background: #EDF5F0;
+      border-bottom: 1px solid #B5D4C0;
+      color: #2A6040;
+    }
+
+    .col-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.5;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+      transition: opacity 0.2s;
+    }
+
+    .col-toggle:hover { opacity: 1; }
+
+    .col-body {
+      padding: 24px 20px;
+      min-height: 200px;
+      line-height: 2;
+      font-size: 1rem;
+    }
+
+    .col-original .col-body {
+      background: #FDFAF4;
+      border-right: 1px solid var(--border);
+    }
+
+    .col-translation .col-body {
+      background: #F7FCF9;
+      color: #1A4030;
+    }
+
+    /* 诗歌专属样式 */
+    .poem-lines {
+      margin: 0;
+    }
+
+    .poem-line {
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+
+    .poem-couplet {
+      margin-bottom: 14px;
+    }
+
+    /* 文言文段落 */
+    .wenyan-para {
+      margin-bottom: 16px;
+      text-indent: 2em;
+    }
+
+    /* 注释部分 */
+    .notes-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 10px 0 10px 12px;
+      border-left: 3px solid var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .note-item {
+      background: #FDF8EF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .note-word {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .note-meaning {
+      color: var(--text-muted);
+    }
+
+    /* 赏析部分 */
+    .appreciation-section {
+      background: linear-gradient(135deg, #FDF8EF, #FBF2E4);
+      border: 1px solid #D4B896;
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-bottom: 30px;
+    }
+
+    .appreciation-text {
+      font-size: 0.95rem;
+      line-height: 2;
+      color: #4A2E18;
+      text-indent: 2em;
+    }
+
+    /* 论语章节特殊展示 */
+    .lunyu-chapters {
+      margin-bottom: 30px;
+    }
+
+    .lunyu-chapter {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .lunyu-chapter-header {
+      padding: 4px 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .lunyu-chapter .dual-column {
+      margin-bottom: 0;
+      border: none;
+      border-radius: 0;
+    }
+
+    /* 子文章切换 */
+    .sub-articles-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sub-tab {
+      padding: 10px 24px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      font-family: inherit;
+      transition: color 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .sub-tab:hover {
+      color: var(--accent);
+    }
+
+    .sub-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 欢迎页（无选中文章时） */
+    .welcome-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .welcome-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .welcome-text {
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .welcome-hint {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* 诗歌组 */
+    .poems-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .poem-select-btn {
+      padding: 7px 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: white;
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .poem-select-btn:hover { border-color: var(--accent-light); }
+    .poem-select-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* 响应式 */
+    @media (max-width: 800px) {
+      .books-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .dual-column { grid-template-columns: 1fr; }
+      .dual-column .col-original { border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar { width: 200px; }
+      .main-content { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 首页 -->
+<div id="home-page">
+  <div class="home-header">
+    <div class="home-title">古<span>文</span>今<span>韵</span></div>
+    <div class="home-subtitle">初中语文 · 文言文与古诗赏析</div>
+    <div class="home-divider">人教版统编教材</div>
+  </div>
+
+  <div class="books-section">
+    <p class="books-section-title">请选择课本</p>
+    <div class="books-grid" id="books-grid"></div>
+  </div>
+</div>
+
+<!-- 课本详情页 -->
+<div id="book-page" style="display:none; flex-direction:column; height:100vh;">
+  <div class="book-page-header">
+    <button class="back-btn" onclick="goHome()">← 返回</button>
+    <span class="book-page-title" id="book-page-title">七年级上册</span>
+  </div>
+  <div class="book-page-body">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="main-content" id="main-content">
+      <div class="welcome-content">
+        <div class="welcome-icon">📖</div>
+        <div class="welcome-text">请从左侧目录选择一篇课文</div>
+        <div class="welcome-hint">点击左侧课文标题即可查看原文与翻译</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="data-grade7-up.js"></script>
+<script src="data-grade7-down.js"></script>
+<script src="data.js"></script>
+<script>
+let currentBook = null;
+let currentArticleId = null;
+let currentSubIndex = 0;
+let currentPoemIndex = 0;
+let showOriginal = true;
+let showTranslation = true;
+
+// ===== 首页渲染 =====
+function renderHome() {
+  const grid = document.getElementById('books-grid');
+  grid.innerHTML = booksData.map(book => `
+    <div class="book-card ${book.available ? '' : 'unavailable'}"
+         onclick="${book.available ? `openBook('${book.id}')` : ''}">
+      <div class="book-cover" style="background: linear-gradient(150deg, ${book.color} 0%, ${book.darkColor} 100%)">
+        <div class="book-top">
+          <span class="book-publisher">人教版 · 统编</span>
+        </div>
+        <div class="book-middle">
+          <span class="book-icon">${book.icon}</span>
+          <div class="book-grade">${book.grade}</div>
+          <div class="book-semester">${book.semester}</div>
+        </div>
+        <div class="book-bottom">
+          <div class="book-subject">语文</div>
+          ${book.available ? `<div class="book-count">${book.articles.length} 篇课文</div>` : ''}
+        </div>
+        <div class="book-decoration">
+          ${Array(6).fill('<span></span>').join('')}
+        </div>
+        ${book.available ? '<span class="book-available-badge">已收录</span>' : ''}
+        ${!book.available ? '<div class="book-unavailable-badge">即将开放</div>' : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== 打开课本 =====
+function openBook(bookId) {
+  currentBook = booksData.find(b => b.id === bookId);
+  document.getElementById('home-page').style.display = 'none';
+  const bookPage = document.getElementById('book-page');
+  bookPage.style.display = 'flex';
+  document.getElementById('book-page-title').textContent = currentBook.title + ' · 文言文与古诗';
+  renderSidebar();
+  // 默认显示第一篇
+  if (currentBook.articles.length > 0) {
+    selectArticle(currentBook.articles[0].id);
+  }
+}
+
+// ===== 返回首页 =====
+function goHome() {
+  document.getElementById('book-page').style.display = 'none';
+  document.getElementById('home-page').style.display = 'flex';
+  currentBook = null;
+  currentArticleId = null;
+}
+
+// ===== 侧边栏 =====
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '<div class="sidebar-title">目录</div>';
+  let lastUnit = '';
+
+  currentBook.articles.forEach(article => {
+    if (article.unit !== lastUnit) {
+      html += `<div class="toc-unit">${article.unit}</div>`;
+      lastUnit = article.unit;
+    }
+    const typeClass = article.type === 'poetry' ? 'toc-type-poetry' : (article.unit === '课外诵读' ? 'toc-type-extra' : 'toc-type-wenyan');
+    const typeName = article.type === 'poetry' ? '诗' : '文';
+    html += `
+      <div class="toc-item" id="toc-${article.id}" onclick="selectArticle('${article.id}')">
+        <div class="toc-lesson">${article.lesson}</div>
+        <div class="toc-name">${article.title}<span class="toc-type-badge ${typeClass}">${typeName}</span></div>
+      </div>`;
+  });
+
+  sb.innerHTML = html;
+}
+
+// ===== 选择文章 =====
+function selectArticle(articleId) {
+  currentArticleId = articleId;
+  currentSubIndex = 0;
+  currentPoemIndex = 0;
+
+  // 更新侧边栏高亮
+  document.querySelectorAll('.toc-item').forEach(el => el.classList.remove('active'));
+  const tocEl = document.getElementById('toc-' + articleId);
+  if (tocEl) {
+    tocEl.classList.add('active');
+    tocEl.scrollIntoView({ block: 'nearest' });
+  }
+
+  const article = currentBook.articles.find(a => a.id === articleId);
+  if (!article) return;
+
+  renderArticle(article);
+}
+
+// ===== 渲染文章 =====
+function renderArticle(article) {
+  const main = document.getElementById('main-content');
+  showOriginal = true;
+  showTranslation = true;
+
+  let html = `
+    <div class="article-header">
+      <div class="article-lesson">${article.lesson} · ${article.unit}</div>
+      <div class="article-title">${article.title}</div>
+      <div class="article-meta">
+        ${article.author ? `<span>✒️ ${article.author}（${article.dynasty || ''}）</span>` : ''}
+        ${article.source ? `<span>📚 ${article.source}</span>` : ''}
+        <span>${article.type === 'poetry' ? '🎋 古诗词' : '📜 文言文'}</span>
+        ${article.isRequired ? '<span>⭐ 课内篇目</span>' : '<span>📌 课外诵读</span>'}
+      </div>
+    </div>`;
+
+  // 控制按钮
+  html += `
+    <div class="content-controls" id="content-controls">
+      <button class="ctrl-btn active" id="btn-original" onclick="toggleCol('original')">📜 原文</button>
+      <button class="ctrl-btn active" id="btn-translation" onclick="toggleCol('translation')">📝 译文</button>
+    </div>`;
+
+  // 根据类型渲染内容
+  if (article.type === 'poetry' && article.poems) {
+    html += renderPoemGroup(article);
+  } else if (article.type === 'poetry' && Array.isArray(article.original)) {
+    html += renderLongPoem(article);
+  } else if (article.articles) {
+    // 多子文章（世说新语二则、寓言两则）
+    html += renderSubArticles(article);
+  } else if (article.id === 'g7u3-lunyu') {
+    // 论语特殊渲染
+    html += renderLunyu(article);
+  } else {
+    // 普通文言文
+    html += renderWenyan(article);
+  }
+
+  main.innerHTML = html;
+  main.scrollTop = 0;
+}
+
+// ===== 诗歌组渲染 =====
+function renderPoemGroup(article) {
+  let html = `<div class="poems-selector">`;
+  article.poems.forEach((poem, i) => {
+    html += `<button class="poem-select-btn ${i === 0 ? 'active' : ''}" onclick="selectPoem(${i})">${poem.title}</button>`;
+  });
+  html += '</div>';
+  html += '<div id="poem-content">' + renderSinglePoem(article.poems[0]) + '</div>';
+  return html;
+}
+
+// ===== 单首长诗渲染（如木兰诗，原文/译文均为段落数组）=====
+function renderLongPoem(article) {
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+
+  let originalContent = '';
+  article.original.forEach(para => {
+    originalContent += `<div class="poem-line" style="margin-bottom:0.8em">${para}</div>`;
+  });
+
+  let translationContent = '';
+  article.translation.forEach(para => {
+    translationContent += `<div class="poem-line" style="margin-bottom:0.8em">${para}</div>`;
+  });
+
+  let html = `
+    <div class="dual-column ${colClass}" id="dual-col">
+      <div class="col-original">
+        <div class="col-header">📜 原文</div>
+        <div class="col-body">${originalContent}</div>
+      </div>
+      <div class="col-translation">
+        <div class="col-header">📝 译文</div>
+        <div class="col-body">${translationContent}</div>
+      </div>
+    </div>`;
+
+  if (article.notes && article.notes.length) {
+    html += `
+      <div class="notes-section">
+        <div class="section-title">注释</div>
+        <div class="notes-grid">
+          ${article.notes.map(n => `<div class="note-item"><span class="note-word">【${n.word}】</span><span class="note-meaning">${n.meaning}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  if (article.appreciation) {
+    html += `
+      <div class="appreciation-section">
+        <div class="section-title">赏析</div>
+        <p class="appreciation-text">${article.appreciation}</p>
+      </div>`;
+  }
+
+  return html;
+}
+
+function renderSinglePoem(poem) {
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+
+  let originalContent = '<div class="poem-lines">';
+  poem.original.forEach(line => {
+    originalContent += `<div class="poem-line">${line}</div>`;
+  });
+  originalContent += '</div>';
+
+  let translationContent = '<div class="poem-lines">';
+  poem.translation.forEach(line => {
+    translationContent += `<div class="poem-line">${line}</div>`;
+  });
+  translationContent += '</div>';
+
+  let html = `
+    <div class="article-header" style="border-top:none;padding-top:0">
+      <div class="article-title" style="font-size:1.5rem">${poem.title}</div>
+      <div class="article-meta">
+        <span>✒️ ${poem.author}（${poem.dynasty}）</span>
+      </div>
+    </div>
+    <div class="dual-column ${colClass}" id="dual-col">
+      <div class="col-original">
+        <div class="col-header">📜 原文</div>
+        <div class="col-body">${originalContent}</div>
+      </div>
+      <div class="col-translation">
+        <div class="col-header">📝 译文</div>
+        <div class="col-body">${translationContent}</div>
+      </div>
+    </div>`;
+
+  if (poem.notes && poem.notes.length) {
+    html += `
+      <div class="notes-section">
+        <div class="section-title">注释</div>
+        <div class="notes-grid">
+          ${poem.notes.map(n => `<div class="note-item"><span class="note-word">【${n.word}】</span><span class="note-meaning">${n.meaning}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  if (poem.appreciation) {
+    html += `
+      <div class="appreciation-section">
+        <div class="section-title">赏析</div>
+        <p class="appreciation-text">${poem.appreciation}</p>
+      </div>`;
+  }
+
+  return html;
+}
+
+function selectPoem(index) {
+  const article = currentBook.articles.find(a => a.id === currentArticleId);
+  if (!article || !article.poems) return;
+  currentPoemIndex = index;
+
+  document.querySelectorAll('.poem-select-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === index);
+  });
+
+  document.getElementById('poem-content').innerHTML = renderSinglePoem(article.poems[index]);
+}
+
+// ===== 子文章渲染 =====
+function renderSubArticles(article) {
+  const subs = article.articles;
+  let html = `<div class="sub-articles-tabs">`;
+  subs.forEach((sub, i) => {
+    html += `<button class="sub-tab ${i === 0 ? 'active' : ''}" onclick="selectSub(${i})">${sub.title}</button>`;
+  });
+  html += '</div>';
+  html += '<div id="sub-content">' + renderSingleWenyan(subs[0]) + '</div>';
+  return html;
+}
+
+function selectSub(index) {
+  const article = currentBook.articles.find(a => a.id === currentArticleId);
+  if (!article || !article.articles) return;
+  currentSubIndex = index;
+
+  document.querySelectorAll('.sub-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', i === index);
+  });
+
+  document.getElementById('sub-content').innerHTML = renderSingleWenyan(article.articles[index]);
+}
+
+function renderSingleWenyan(sub) {
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+  let html = `
+    <div class="dual-column ${colClass}" id="dual-col">
+      <div class="col-original">
+        <div class="col-header">📜 原文</div>
+        <div class="col-body"><p class="wenyan-para">${sub.original.replace(/\n/g, '</p><p class="wenyan-para">')}</p></div>
+      </div>
+      <div class="col-translation">
+        <div class="col-header">📝 译文</div>
+        <div class="col-body"><p class="wenyan-para">${sub.translation.replace(/\n/g, '</p><p class="wenyan-para">')}</p></div>
+      </div>
+    </div>`;
+
+  if (sub.notes && sub.notes.length) {
+    html += `
+      <div class="notes-section">
+        <div class="section-title">注释</div>
+        <div class="notes-grid">
+          ${sub.notes.map(n => `<div class="note-item"><span class="note-word">【${n.word}】</span><span class="note-meaning">${n.meaning}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+  return html;
+}
+
+// ===== 论语渲染 =====
+function renderLunyu(article) {
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+  let html = `<div class="lunyu-chapters" id="lunyu-content">`;
+
+  article.chapters.forEach((ch, i) => {
+    html += `
+      <div class="lunyu-chapter">
+        <div class="lunyu-chapter-header" style="padding:8px 16px 0; font-size:0.72rem; color:#7A6055">第 ${i + 1} 章</div>
+        <div class="dual-column ${colClass}">
+          <div class="col-original">
+            <div class="col-body" style="padding:10px 16px; min-height:auto"><p style="text-indent:0">${ch.text}</p></div>
+          </div>
+          <div class="col-translation">
+            <div class="col-body" style="padding:10px 16px; min-height:auto"><p style="text-indent:0">${ch.translation}</p></div>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  html += '</div>';
+
+  if (article.notes && article.notes.length) {
+    html += `
+      <div class="notes-section">
+        <div class="section-title">重点词语注释</div>
+        <div class="notes-grid">
+          ${article.notes.map(n => `<div class="note-item"><span class="note-word">【${n.word}】</span><span class="note-meaning">${n.meaning}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+  return html;
+}
+
+// ===== 普通文言文渲染 =====
+function renderWenyan(article) {
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+  let html = `
+    <div class="dual-column ${colClass}" id="dual-col">
+      <div class="col-original">
+        <div class="col-header">📜 原文</div>
+        <div class="col-body">${article.original.split('\n\n').map(p => `<p class="wenyan-para">${p}</p>`).join('')}</div>
+      </div>
+      <div class="col-translation">
+        <div class="col-header">📝 译文</div>
+        <div class="col-body">${article.translation.split('\n\n').map(p => `<p class="wenyan-para">${p}</p>`).join('')}</div>
+      </div>
+    </div>`;
+
+  if (article.notes && article.notes.length) {
+    html += `
+      <div class="notes-section">
+        <div class="section-title">注释</div>
+        <div class="notes-grid">
+          ${article.notes.map(n => `<div class="note-item"><span class="note-word">【${n.word}】</span><span class="note-meaning">${n.meaning}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+  return html;
+}
+
+// ===== 切换列显示 =====
+function toggleCol(colName) {
+  if (colName === 'original') {
+    // 至少保留一列
+    if (!showOriginal && !showTranslation) return;
+    if (showOriginal && !showTranslation) return; // 只剩原文时不允许隐藏
+    showOriginal = !showOriginal;
+    document.getElementById('btn-original').classList.toggle('active', showOriginal);
+  } else {
+    if (!showOriginal && !showTranslation) return;
+    if (!showOriginal && showTranslation) return; // 只剩译文时不允许隐藏
+    showTranslation = !showTranslation;
+    document.getElementById('btn-translation').classList.toggle('active', showTranslation);
+  }
+
+  const colClass = (!showOriginal ? 'original-hidden' : '') + ' ' + (!showTranslation ? 'translation-hidden' : '');
+  document.querySelectorAll('.dual-column').forEach(el => {
+    el.className = 'dual-column ' + colClass.trim();
+  });
+}
+
+// ===== 初始化 =====
+renderHome();
+</script>
+</body>
+</html>
