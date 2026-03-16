@@ -7,28 +7,6 @@ const booksData = [
   grade7DownData,
   grade8UpData,
   grade8DownData,
-  {
-    id: "grade9-up",
-    title: "九年级上册",
-    subtitle: "人教版语文",
-    grade: "九年级",
-    semester: "上册",
-    color: "#9B59B6",
-    darkColor: "#6E3380",
-    icon: "📓",
-    available: false,
-    articles: []
-  },
-  {
-    id: "grade9-down",
-    title: "九年级下册",
-    subtitle: "人教版语文",
-    grade: "九年级",
-    semester: "下册",
-    color: "#1ABC9C",
-    darkColor: "#0E8A72",
-    icon: "📒",
-    available: false,
-    articles: []
-  }
+  grade9UpData,
+  grade9DownData,
 ];

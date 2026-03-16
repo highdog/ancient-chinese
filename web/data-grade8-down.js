@@ -8,6 +8,7 @@ const grade8DownData = {
   color: "#D9534F",
   darkColor: "#A0302C",
   icon: "📕",
+  cover: "covers/grade8-down.jpg",
   available: true,
   articles: [
     {

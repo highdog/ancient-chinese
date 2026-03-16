@@ -151,6 +151,23 @@
       box-shadow: 6px 6px 20px rgba(0,0,0,0.3), inset -3px 0 8px rgba(0,0,0,0.1);
     }
 
+    /* 图片封面模式 */
+    .book-cover.has-cover-img {
+      padding: 0;
+      background: #1a1a1a !important;
+    }
+
+    .book-cover.has-cover-img img.cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* 书脊阴影（图片模式保留） */
     .book-cover::before {
       content: '';
       position: absolute;
@@ -158,6 +175,7 @@
       width: 22px;
       background: rgba(0,0,0,0.15);
       box-shadow: inset -4px 0 8px rgba(0,0,0,0.1);
+      z-index: 2;
     }
 
     .book-cover::after {
@@ -165,6 +183,15 @@
       position: absolute;
       inset: 0;
       background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 图片模式下的遮罩层（底部渐变，显示角标） */
+    .book-cover.has-cover-img .cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -257,7 +284,7 @@
       border-radius: 2px;
       font-weight: 700;
       letter-spacing: 0.05em;
-      z-index: 2;
+      z-index: 5;
     }
 
     .book-unavailable-badge {
@@ -270,7 +297,7 @@
       color: rgba(255,255,255,0.6);
       font-size: 0.9rem;
       letter-spacing: 0.1em;
-      z-index: 3;
+      z-index: 5;
     }
 
     /* ===== 课本详情页 ===== */
@@ -783,6 +810,8 @@
 <script src="data-grade7-down.js"></script>
   <script src="data-grade8-up.js"></script>
   <script src="data-grade8-down.js"></script>
+  <script src="data-grade9-up.js"></script>
+  <script src="data-grade9-down.js"></script>
 <script src="data.js"></script>
 <script>
 let currentBook = null;
@@ -795,10 +824,19 @@ let showTranslation = true;
 // ===== 首页渲染 =====
 function renderHome() {
   const grid = document.getElementById('books-grid');
-  grid.innerHTML = booksData.map(book => `
-    <div class="book-card ${book.available ? '' : 'unavailable'}"
-         onclick="${book.available ? `openBook('${book.id}')` : ''}">
-      <div class="book-cover" style="background: linear-gradient(150deg, ${book.color} 0%, ${book.darkColor} 100%)">
+  grid.innerHTML = booksData.map(book => {
+    const hasCover = !!book.cover;
+    const coverStyle = hasCover
+      ? ''
+      : `style="background: linear-gradient(150deg, ${book.color} 0%, ${book.darkColor} 100%)"`;
+    const coverClass = hasCover ? 'book-cover has-cover-img' : 'book-cover';
+
+    const coverImgHtml = hasCover
+      ? `<img class="cover-img" src="${book.cover}" alt="${book.title}封面" loading="lazy">
+         <div class="cover-overlay"></div>`
+      : '';
+
+    const innerContent = hasCover ? '' : `
         <div class="book-top">
           <span class="book-publisher">人教版 · 统编</span>
         </div>
@@ -813,12 +851,19 @@ function renderHome() {
         </div>
         <div class="book-decoration">
           ${Array(6).fill('<span></span>').join('')}
-        </div>
-        ${book.available ? '<span class="book-available-badge">已收录</span>' : ''}
-        ${!book.available ? '<div class="book-unavailable-badge">即将开放</div>' : ''}
+        </div>`;
+
+    return `
+    <div class="book-card ${book.available ? '' : 'unavailable'}"
+         onclick="${book.available ? `openBook('${book.id}')` : ''}">
+      <div class="${coverClass}" ${coverStyle}>
+        ${coverImgHtml}
+        ${innerContent}
+        ${book.available ? '<span class="book-available-badge" style="z-index:4">已收录</span>' : ''}
+        ${!book.available ? '<div class="book-unavailable-badge" style="z-index:4">即将开放</div>' : ''}
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 // ===== 打开课本 =====

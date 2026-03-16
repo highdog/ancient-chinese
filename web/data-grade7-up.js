@@ -8,6 +8,7 @@ const grade7UpData = {
     color: "#4A90D9",
     darkColor: "#2C6FAC",
     icon: "📘",
+    cover: "covers/grade7-up.jpg",
     available: true,
     articles: [
       // 第一单元 - 古代诗歌四首
